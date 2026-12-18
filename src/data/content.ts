@@ -26,7 +26,6 @@ export const experiences = [
   {
     title: "DevOps Engineer",
     company: "Devkraft Technologies",
-    clients: "CloudDefense.AI & Whiteswan Identity Security",
     location: "Gurugram, India · Hybrid",
     period: "Jul 2024 — Present",
     highlights: [

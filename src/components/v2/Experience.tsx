@@ -72,7 +72,7 @@ export const Experience = () => {
                           ))}
                         </ul>
                         <div>
-                          <p className="font-mono text-xs text-white/60 mb-3">Client: {exp.clients}</p>
+                          {exp.clients && <p className="font-mono text-xs text-white/60 mb-3">Client: {exp.clients}</p>}
                           <div className="flex flex-wrap gap-2">
                             {exp.technologies.map((t) => (
                               <span key={t} className="px-3 py-1.5 rounded-full glass-pill text-xs">
