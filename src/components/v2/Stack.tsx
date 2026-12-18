@@ -3,7 +3,7 @@ import { education, skillGroups } from "@/data/content";
 import { SectionLabel } from "./SectionLabel";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const headline = ["Kubernetes", "Terraform", "Argo CD", "Prometheus", "AWS", "GCP", "Azure", "Helm", "Jenkins", "Docker"];
+const headline = ["Kubernetes", "Terraform", "Argo CD", "Prometheus", "AWS", "GCP", "Azure", "Helm", "Jenkins", "Docker", "Trivy", "Kyverno", "MLflow", "Kubeflow"];
 
 const Marquee = ({ reverse = false, outline = false }: { reverse?: boolean; outline?: boolean }) => (
   <div className="marquee overflow-hidden py-2">

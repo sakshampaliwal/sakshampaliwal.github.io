@@ -4,7 +4,7 @@ import { stats } from "@/data/content";
 import { SectionLabel } from "./SectionLabel";
 
 const statement =
-  "I build the platforms other engineers ship on. Kubernetes clusters across three clouds, pipelines that scan every commit, and autoscaling that cut a cloud bill by thirty percent. Less toil, fewer pages at 3am, more time for the product.";
+  "I build the platforms other engineers ship on. Kubernetes clusters across three clouds, DevSecOps pipelines that scan every commit, MLOps pipelines for GPU model training, and autoscaling that cut a cloud bill by thirty percent. Less toil, fewer pages at 3am, more time for the product.";
 
 const Word = ({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) => {
   const opacity = useTransform(progress, range, [0.15, 1]);

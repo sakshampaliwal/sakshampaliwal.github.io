@@ -1,7 +1,7 @@
 export const profile = {
   firstName: "Saksham",
   lastName: "Paliwal",
-  role: "Cloud & DevOps Engineer",
+  role: "DevOps · DevSecOps · MLOps Engineer",
   location: "New Delhi, India",
   email: "sakshampaliwal11@gmail.com",
   github: "https://github.com/sakshampaliwal",

@@ -6,7 +6,7 @@ import { PillLink } from "./PillLink";
 const ease = [0.22, 1, 0.36, 1] as const;
 const ParticleMorph = lazy(() => import("./ParticleMorph").then((m) => ({ default: m.ParticleMorph })));
 
-const title = "DevOps Engineer";
+const title = "DevOps · DevSecOps · MLOps";
 
 /**
  * Pinned intro: name + title beside a particle sphere that dissolves and
@@ -77,8 +77,8 @@ export const Hero = () => {
           </motion.p>
 
           <motion.p {...reveal(0.8)} className="mt-4 max-w-md text-sm md:text-base leading-relaxed text-white/75">
-            I build Kubernetes platforms, CI/CD pipelines and multi-cloud infrastructure that stay up, stay secure and
-            stay cheap. Based in {profile.location}.
+            I build Kubernetes platforms, secure CI/CD pipelines, MLOps workflows and multi-cloud infrastructure that stay up,
+            stay secure and stay cheap. Based in {profile.location}.
           </motion.p>
 
           <motion.div {...reveal(0.95)} className="mt-7 md:mt-9 flex flex-wrap items-center gap-3 md:gap-4">

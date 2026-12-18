@@ -1,4 +1,6 @@
-# Saksham Paliwal — DevOps Engineer Portfolio
+# Saksham Paliwal — DevOps, DevSecOps & MLOps Engineer Portfolio
+
+Personal portfolio of **Saksham Paliwal**, DevOps / DevSecOps / MLOps engineer working on cloud security, Kubernetes and multi-cloud infrastructure (AWS, GCP, Azure). Live at **https://sakshampaliwal.github.io/** · [LinkedIn](https://www.linkedin.com/in/saksham-paliwal)
 
 A modern and responsive personal portfolio built with React, Vite, TypeScript, and Tailwind CSS. Showcasing projects, skills, and professional experience.
 
