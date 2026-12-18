@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://sakshampaliwal.github.io/portfolio/sitemap.xml
+Sitemap: https://sakshampaliwal.github.io/sitemap.xml

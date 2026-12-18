@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   
   // CORRECTED THIS LINE:
-  base: '/portfolio/', 
+  base: '/', 
   
   resolve: {
     alias: {

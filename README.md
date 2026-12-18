@@ -2,7 +2,7 @@
 
 A modern and responsive personal portfolio built with React, Vite, TypeScript, and Tailwind CSS. Showcasing projects, skills, and professional experience.
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://sakshampaliwal.github.io/portfolio/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://sakshampaliwal.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Saksham%20Paliwal-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/saksham-paliwal)
 
 ![Project Screenshot](./public/screenshot.png)
@@ -40,12 +40,12 @@ You need to have [Node.js](https://nodejs.org/en/) (v18.x or later) and [npm](ht
 
 1.  **Clone the repository:**
     ```sh
-    git clone https://github.com/your-username/your-repo-name.git
+    git clone https://github.com/sakshampaliwal/sakshampaliwal.github.io.git
     ```
 
 2.  **Navigate to the project directory:**
     ```sh
-    cd your-repo-name
+    cd sakshampaliwal.github.io
     ```
 
 3.  **Install dependencies:**
