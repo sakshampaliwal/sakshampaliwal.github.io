@@ -5,7 +5,7 @@ export const profile = {
   location: "New Delhi, India",
   email: "sakshampaliwal11@gmail.com",
   github: "https://github.com/sakshampaliwal",
-  linkedin: "https://linkedin.com/in/saksham-paliwal",
+  linkedin: "https://www.linkedin.com/in/saksham-paliwal",
 };
 
 export const navLinks = [

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Saksham Paliwal | DevOps Engineer</title>
+    <link rel="canonical" href="https://sakshampaliwal.github.io/portfolio/" />
     <meta name="description" content="DevOps Engineer specializing in Kubernetes, multi-cloud automation, and building reliable CI/CD pipelines. AWS, GCP, Azure expertise." />
     <meta name="keywords" content="DevOps, Cloud Engineer, Kubernetes, AWS, GCP, Azure, CI/CD, Terraform, Docker" />
     <meta name="author" content="Saksham Paliwal" />
@@ -11,7 +12,10 @@
     <!-- Open Graph -->
     <meta property="og:title" content="Saksham Paliwal | DevOps Engineer" />
     <meta property="og:description" content="Building cloud-native infrastructure at scale. Specializing in Kubernetes, multi-cloud automation, and reliable CI/CD pipelines." />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://sakshampaliwal.github.io/portfolio/" />
+    <meta property="profile:first_name" content="Saksham" />
+    <meta property="profile:last_name" content="Paliwal" />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -22,9 +26,36 @@
     <meta name="theme-color" content="#080b14" />
     
     <link rel="icon" type="image/x-icon" href="/cloud-lightning.svg" />
+    <!-- Structured data: tells Google this site, LinkedIn and GitHub are the same person -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Saksham Paliwal",
+      "url": "https://sakshampaliwal.github.io/portfolio/",
+      "jobTitle": "DevOps Engineer",
+      "worksFor": { "@type": "Organization", "name": "Devkraft Technologies" },
+      "address": { "@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN" },
+      "knowsAbout": ["DevOps", "Kubernetes", "AWS", "GCP", "Azure", "Terraform", "CI/CD", "MLOps"],
+      "sameAs": [
+        "https://www.linkedin.com/in/saksham-paliwal",
+        "https://github.com/sakshampaliwal"
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static fallback: crawlers see this text before JavaScript runs; React replaces it on load -->
+      <main>
+        <h1>Saksham Paliwal</h1>
+        <p>Saksham Paliwal is a Cloud &amp; DevOps Engineer at Devkraft Technologies, based in New Delhi, India, working with Kubernetes, AWS, GCP, Azure, Terraform and CI/CD.</p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/saksham-paliwal" rel="me">Saksham Paliwal on LinkedIn</a></li>
+          <li><a href="https://github.com/sakshampaliwal" rel="me">Saksham Paliwal on GitHub</a></li>
+        </ul>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

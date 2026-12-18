@@ -1,9 +1,9 @@
-# Personal Portfolio Website
+# Saksham Paliwal — DevOps Engineer Portfolio
 
 A modern and responsive personal portfolio built with React, Vite, TypeScript, and Tailwind CSS. Showcasing projects, skills, and professional experience.
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://your-live-demo-link.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-YourName-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/your-profile/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://sakshampaliwal.github.io/portfolio/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Saksham%20Paliwal-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/saksham-paliwal)
 
 ![Project Screenshot](./public/screenshot.png)
 *Replace with a screenshot of your portfolio's hero section.*

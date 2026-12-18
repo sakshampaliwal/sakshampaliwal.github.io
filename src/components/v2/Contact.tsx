@@ -75,10 +75,10 @@ export const Contact = () => {
             © {new Date().getFullYear()} {profile.firstName} {profile.lastName}
           </span>
           <div className="flex gap-6">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+            <a href={profile.github} target="_blank" rel="me noopener noreferrer" className="hover:text-white transition-colors">
               GitHub
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+            <a href={profile.linkedin} target="_blank" rel="me noopener noreferrer" className="hover:text-white transition-colors">
               LinkedIn
             </a>
             <span>{profile.location}</span>
