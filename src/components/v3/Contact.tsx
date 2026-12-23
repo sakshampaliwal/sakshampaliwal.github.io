@@ -5,14 +5,13 @@ import { SectionHead, Reveal } from "./SectionHead";
 export const Stack = () => (
   <section id="stack" className="relative py-20 md:py-28 border-t border-[var(--line)]">
     <div className="max-w-6xl mx-auto px-5 md:px-8">
-      <SectionHead n="06" label="stack" title={<>The <span className="text-green">toolchain.</span></>} />
+      <SectionHead n="06" label="tools" title={<>Tools I <span className="text-green">trust.</span></>} sub="What I use day to day, grouped by where it fits." />
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {skillGroups.map((g, i) => (
           <Reveal key={g.title} delay={(i % 3) * 0.06}>
             <div className="panel p-5 h-full">
-              <p className="mono text-[0.78rem] text-muted">
-                <span className="text-green">{g.title.toLowerCase().replace(/[^a-z]+/g, "_")}</span>
-                <span className="text-faint">:</span>
+              <p className="label !text-[0.68rem] text-green flex items-center gap-2">
+                <span className="hex-clip w-2 h-2 bg-[var(--green)]" aria-hidden /> {g.title}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {g.items.map((t) => (

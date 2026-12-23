@@ -42,7 +42,6 @@ export const experiences = [
   {
     title: "Full Stack Developer Intern",
     company: "Zversal Private Limited",
-    clients: "Quodd Financial",
     location: "Mohali, India · Onsite",
     period: "Jan 2024 — Jun 2024",
     highlights: [

@@ -38,8 +38,8 @@ export const Capabilities = () => (
       <SectionHead
         n="02"
         label="capabilities"
-        title={<>Four disciplines, <span className="text-green">one platform.</span></>}
-        sub="What I own end to end, and the tools I use to do it."
+        title={<>Where I go <span className="text-green">deep.</span></>}
+        sub="The areas I own end to end, and the tools I rely on in each."
       />
       <div className="grid md:grid-cols-2 gap-5">
         {pillars.map((p, i) => {

@@ -10,6 +10,24 @@ import { MlopsLoop } from "@/components/v3/MlopsLoop";
 import { Experience } from "@/components/v3/Experience";
 import { Projects } from "@/components/v3/Projects";
 import { Stack, Contact } from "@/components/v3/Contact";
+import { Background, type BgStyle } from "@/components/v3/Background";
+import { useState } from "react";
+
+const DEFAULT_BG: BgStyle = "mesh";
+const isPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+/** Local-only picker to compare backgrounds; never shown on the live site. */
+const BgPicker = ({ value, onChange }: { value: BgStyle; onChange: (v: BgStyle) => void }) => (
+  <div className="fixed bottom-4 right-4 z-[90] panel p-1.5 flex gap-1 mono text-[0.72rem] shadow-2xl">
+    <span className="px-2 py-1.5 text-faint">preview bg:</span>
+    {(["plain", "mesh", "hex"] as BgStyle[]).map((s) => (
+      <button key={s} onClick={() => onChange(s)}
+        className={`px-3 py-1.5 rounded-md ${value === s ? "bg-[var(--green)] text-[#00140b]" : "text-muted hover:text-[var(--green)]"}`}>
+        {s}
+      </button>
+    ))}
+  </div>
+);
 
 /** Weighted smooth scrolling; in-page links glide instead of jumping. Off for reduced motion. */
 const useSmoothScroll = () => {
@@ -39,6 +57,14 @@ const useSmoothScroll = () => {
 
 const Index = () => {
   useSmoothScroll();
+  const [bg, setBg] = useState<BgStyle>(() => {
+    const q = new URLSearchParams(window.location.search).get("bg") as BgStyle | null;
+    return isPreview && q && ["plain", "mesh", "hex"].includes(q) ? q : DEFAULT_BG;
+  });
+  const pick = (v: BgStyle) => {
+    setBg(v);
+    const u = new URL(window.location.href); u.searchParams.set("bg", v); window.history.replaceState(null, "", u);
+  };
   return (
     <MotionConfig reducedMotion="user">
       <div id="top" className="v3 min-h-screen">
@@ -48,8 +74,10 @@ const Index = () => {
         >
           Skip to content
         </a>
+        <Background style={bg} />
+        {isPreview && <BgPicker value={bg} onChange={pick} />}
         <Nav />
-        <main id="main">
+        <main id="main" className="relative z-10">
           <Hero />
           <Pipeline />
           <Capabilities />

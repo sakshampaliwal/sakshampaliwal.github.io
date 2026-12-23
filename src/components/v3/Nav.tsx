@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShieldCheck } from "lucide-react";
 
 const links = [
   { id: "pipeline", label: "Pipeline" },
@@ -28,10 +28,11 @@ export const Nav = () => {
       }`}
     >
       <nav className="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between" aria-label="Main">
-        <a href="#top" className="mono text-sm flex items-center gap-2">
-          <span className="text-green">❯</span>
-          <span>saksham</span>
-          <span className="text-faint">@secops</span>
+        <a href="#top" className="flex items-center gap-2.5" aria-label="Saksham Paliwal, back to top">
+          <span className="hex-clip w-8 h-8 bg-[rgba(0,255,156,0.12)] flex items-center justify-center">
+            <ShieldCheck size={16} className="text-green" strokeWidth={2} />
+          </span>
+          <span className="font-semibold tracking-tight">Saksham Paliwal</span>
         </a>
 
         <ul className="hidden md:flex items-center gap-7">
@@ -59,7 +60,7 @@ export const Nav = () => {
             {links.map((l) => (
               <li key={l.id}>
                 <a href={`#${l.id}`} onClick={() => setOpen(false)} className="mono text-sm text-muted hover:text-[var(--green)]">
-                  <span className="text-green mr-2">~/</span>{l.label.toLowerCase()}
+                  {l.label}
                 </a>
               </li>
             ))}
