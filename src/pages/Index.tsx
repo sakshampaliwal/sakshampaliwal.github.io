@@ -17,6 +17,27 @@ const DEFAULT_BG: BgStyle = "mesh";
 const isPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 
 /** Local-only picker to compare backgrounds; never shown on the live site. */
+const ICONS = ["shield-hex", "sp-hex", "lock-hex", "mesh-node"];
+const IconPicker = () => {
+  const [icon, setIcon] = useState(() => new URLSearchParams(window.location.search).get("icon") || "shield-hex");
+  useEffect(() => {
+    const link = document.getElementById("favicon") as HTMLLinkElement | null;
+    if (link) link.href = `/favicons/${icon}.svg?${Date.now()}`;
+    const u = new URL(window.location.href); u.searchParams.set("icon", icon); window.history.replaceState(null, "", u);
+  }, [icon]);
+  return (
+    <div className="fixed bottom-[4.25rem] right-4 z-[90] panel p-1.5 flex gap-1 items-center mono text-[0.72rem] shadow-2xl">
+      <span className="px-2 py-1.5 text-faint">favicon:</span>
+      {ICONS.map((i) => (
+        <button key={i} onClick={() => setIcon(i)} title={i}
+          className={`p-1 rounded-md ${icon === i ? "ring-2 ring-[var(--green)]" : "opacity-70 hover:opacity-100"}`}>
+          <img src={`/favicons/${i}.svg`} alt={i} width={26} height={26} />
+        </button>
+      ))}
+    </div>
+  );
+};
+
 const BgPicker = ({ value, onChange }: { value: BgStyle; onChange: (v: BgStyle) => void }) => (
   <div className="fixed bottom-4 right-4 z-[90] panel p-1.5 flex gap-1 mono text-[0.72rem] shadow-2xl">
     <span className="px-2 py-1.5 text-faint">preview bg:</span>
@@ -76,6 +97,7 @@ const Index = () => {
         </a>
         <Background style={bg} />
         {isPreview && <BgPicker value={bg} onChange={pick} />}
+        {isPreview && <IconPicker />}
         <Nav />
         <main id="main" className="relative z-10">
           <Hero />
