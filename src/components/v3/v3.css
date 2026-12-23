@@ -1,0 +1,104 @@
+/* v3 — zero-trust / DevSecOps theme. Scoped under .v3 so v2 stays intact. */
+.v3 {
+  --bg: #06080b;
+  --surface: #0c1015;
+  --surface-2: #10161d;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-green: rgba(0, 255, 156, 0.22);
+  --green: #00ff9c;
+  --green-dim: #00b36b;
+  --cyan: #3dd6f5;
+  --red: #ff5f57;
+  --amber: #febc2e;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --faint: #5b6470;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.v3 ::selection { background: var(--green); color: #00140b; }
+.v3 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+
+.v3 .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+.v3 .label {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.v3 .text-green { color: var(--green); }
+.v3 .text-cyan { color: var(--cyan); }
+.v3 .text-muted { color: var(--muted); }
+.v3 .text-faint { color: var(--faint); }
+
+/* Background grid used behind sections */
+.v3 .grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 255, 156, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 156, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+.v3 .panel {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.v3 .panel-glow { transition: border-color .3s, box-shadow .3s, transform .3s; }
+.v3 .panel-glow:hover {
+  border-color: var(--line-green);
+  box-shadow: 0 0 0 1px rgba(0, 255, 156, 0.08), 0 20px 60px -30px rgba(0, 255, 156, 0.35);
+  transform: translateY(-2px);
+}
+
+.v3 .chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: .74rem;
+  padding: .28rem .6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  color: #c9d1d9;
+  white-space: nowrap;
+}
+.v3 .chip-green { border-color: var(--line-green); color: var(--green); background: rgba(0, 255, 156, 0.06); }
+
+.v3 .btn {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: .85rem;
+  padding: .8rem 1.25rem;
+  border-radius: 10px;
+  transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+}
+.v3 .btn-primary { background: var(--green); color: #00140b; font-weight: 600; }
+.v3 .btn-primary:hover { box-shadow: 0 0 30px rgba(0, 255, 156, 0.45); transform: translateY(-1px); }
+.v3 .btn-ghost { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.02); }
+.v3 .btn-ghost:hover { border-color: var(--line-green); color: var(--green); }
+
+.v3 .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: v3pulse 1.8s ease-in-out infinite; }
+@keyframes v3pulse { 50% { opacity: .35; } }
+
+.v3 .cursor::after { content: "█"; color: var(--green); margin-left: 2px; animation: v3blink 1s steps(1) infinite; }
+@keyframes v3blink { 50% { opacity: 0; } }
+
+.v3 .ticker { animation: v3ticker 45s linear infinite; }
+@keyframes v3ticker { to { transform: translateX(-50%); } }
+
+.v3 .section-title {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+
+.v3 .hex-clip { clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .v3 .ticker, .v3 .dot-live, .v3 .cursor::after { animation: none; }
+}
