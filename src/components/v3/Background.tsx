@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { afterLoadIdle } from "./idle";
 
 export type BgStyle = "plain" | "mesh" | "hex";
 
@@ -19,7 +20,7 @@ const MeshBg = () => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, raf = 0, last = 0, time = 0;
+    let w = 0, h = 0, raf = 0, last = 0, time = 0, running = false;
     type N = { x: number; y: number; r: number; ph: number };
     let nodes: N[] = [];
     let edges: [number, number][] = [];
@@ -102,21 +103,23 @@ const MeshBg = () => {
         if (y < -10 || y > h + 10) continue;
         ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * pk.t, y, 1.8, 0, Math.PI * 2); ctx.fill();
       }
-      if (!reduce) raf = requestAnimationFrame(draw);
+      if (!reduce && running) raf = requestAnimationFrame(draw);
     };
 
     build();
     draw(performance.now());
+    const stopIdle = afterLoadIdle(() => { running = true; last = 0; if (!reduce && !document.hidden) raf = requestAnimationFrame(draw); });
     const onResize = () => { build(); if (reduce) draw(performance.now()); };
     const onScroll = () => { if (reduce) draw(performance.now()); };
     const onVis = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden && !reduce) { last = 0; raf = requestAnimationFrame(draw); }
+      if (!document.hidden && !reduce && running) { last = 0; raf = requestAnimationFrame(draw); }
     };
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVis);
     return () => {
+      stopIdle();
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { afterLoadIdle } from "./idle";
 
 /**
  * Zero-trust mesh: hexagon nodes linked by edges. Green packets travel between nodes;
@@ -19,7 +20,7 @@ export const MeshCanvas = ({ className = "" }: { className?: string }) => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, dpr = 1, raf = 0, visible = true;
+    let w = 0, h = 0, dpr = 1, raf = 0, visible = true, running = false;
     let nodes: Node[] = [];
     let edges: [number, number][] = [];
     let packets: Packet[] = [];
@@ -168,11 +169,12 @@ export const MeshCanvas = ({ className = "" }: { className?: string }) => {
       }
       for (let i = bursts.length - 1; i >= 0; i--) if (bursts[i].life <= 0) bursts.splice(i, 1);
 
-      if (!reduce && visible) raf = requestAnimationFrame(frame);
+      if (!reduce && visible && running) raf = requestAnimationFrame(frame);
     };
 
     build();
     frame(performance.now());
+    const stopIdle = afterLoadIdle(() => { running = true; last = 0; if (!reduce && visible) raf = requestAnimationFrame(frame); });
 
     const onResize = () => { build(); if (reduce) frame(performance.now()); };
     const onMove = (e: PointerEvent) => {
@@ -182,14 +184,14 @@ export const MeshCanvas = ({ className = "" }: { className?: string }) => {
     const onLeave = () => { pointer.x = pointer.y = -9999; };
     const io = new IntersectionObserver(([entry]) => {
       const was = visible; visible = entry.isIntersecting;
-      if (visible && !was && !reduce) { last = 0; raf = requestAnimationFrame(frame); }
+      if (visible && !was && !reduce && running) { last = 0; raf = requestAnimationFrame(frame); }
     });
     io.observe(canvas);
     window.addEventListener("resize", onResize);
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
     return () => {
-      cancelAnimationFrame(raf); io.disconnect();
+      stopIdle(); cancelAnimationFrame(raf); io.disconnect();
       window.removeEventListener("resize", onResize);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);

@@ -47,7 +47,11 @@ export const Projects = () => (
                     <span key={t} className="chip">{t}</span>
                   ))}
                 </div>
-                {link && <span className="mt-5 mono text-[0.78rem] text-muted group-hover:text-[var(--green)] transition-colors">View on GitHub →</span>}
+                {link ? (
+                  <span className="mt-5 mono text-[0.78rem] text-muted group-hover:text-[var(--green)] transition-colors">View on GitHub →</span>
+                ) : (
+                  <span className="mt-5 mono text-[0.78rem] text-faint">No public repo · walkthrough on request</span>
+                )}
               </Card>
             </Reveal>
           );
