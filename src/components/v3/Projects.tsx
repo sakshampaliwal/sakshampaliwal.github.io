@@ -11,17 +11,20 @@ export const Projects = () => (
         n="05"
         label="projects"
         title={<>Built, scanned, <span className="text-green">shipped.</span></>}
-        sub="Hands-on builds. The code is open on GitHub."
+        sub="Hands-on builds, scanned and shipped like production."
       />
       <div className="grid lg:grid-cols-3 gap-5">
         {projects.map((p, i) => {
           const sec = p.technologies.filter((t) => SECURITY.has(t));
+          const link = "link" in p ? p.link : undefined;
+          const Card = link ? "a" : "div";
+          const cardProps = link ? { href: link, target: "_blank", rel: "noopener noreferrer" } : {};
           return (
             <Reveal key={p.title} delay={i * 0.08}>
-              <a href={p.link} target="_blank" rel="noopener noreferrer" className="panel panel-glow h-full p-6 flex flex-col group">
+              <Card {...cardProps} className={`panel h-full p-6 flex flex-col group ${link ? "panel-glow" : ""}`}>
                 <div className="flex items-center justify-between mono text-[0.72rem] text-faint">
                   <span className="label !text-[0.62rem]">project {String(i + 1).padStart(2, "0")}</span>
-                  <ArrowUpRight size={16} className="text-muted group-hover:text-[var(--green)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+                  {link && <ArrowUpRight size={16} className="text-muted group-hover:text-[var(--green)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />}
                 </div>
                 <h3 className="mt-4 text-lg font-semibold tracking-tight">{p.title}</h3>
                 <p className="mt-2 text-sm text-muted leading-relaxed">{p.description}</p>
@@ -44,8 +47,8 @@ export const Projects = () => (
                     <span key={t} className="chip">{t}</span>
                   ))}
                 </div>
-                <span className="mt-5 mono text-[0.78rem] text-muted group-hover:text-[var(--green)] transition-colors">View on GitHub →</span>
-              </a>
+                {link && <span className="mt-5 mono text-[0.78rem] text-muted group-hover:text-[var(--green)] transition-colors">View on GitHub →</span>}
+              </Card>
             </Reveal>
           );
         })}

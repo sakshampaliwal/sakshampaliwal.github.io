@@ -56,15 +56,18 @@ export const Pipeline = () => {
               transition={{ duration: 0.6, ease: "easeInOut" }}
               aria-hidden
             />
-            <ol className="relative grid grid-cols-4 md:grid-cols-8 gap-y-6" role="tablist" aria-label="Pipeline stages">
+            <div className="relative grid grid-cols-4 md:grid-cols-8 gap-y-6" role="tablist" aria-label="Pipeline stages">
               {stages.map((st, i) => {
                 const Icon = st.icon;
                 const done = i <= active;
                 return (
-                  <li key={st.key} className="flex flex-col items-center">
+                  <div key={st.key} className="flex flex-col items-center">
                     <button
                       role="tab"
+                      id={`stage-tab-${st.key}`}
                       aria-selected={i === active}
+                      aria-controls="stage-panel"
+                      aria-label={`${st.label} stage`}
                       onClick={() => setActive(i)}
                       onFocus={() => { setActive(i); setPaused(true); }}
                       className={`hex-clip w-14 h-14 flex items-center justify-center transition-all duration-300 ${
@@ -75,14 +78,14 @@ export const Pipeline = () => {
                           : "bg-[var(--surface-2)] text-faint"
                       }`}
                     >
-                      <Icon size={20} strokeWidth={1.8} />
+                      <Icon size={20} strokeWidth={1.8} aria-hidden />
                     </button>
-                    <span className={`mono text-[0.72rem] mt-3 ${i === active ? "text-green" : "text-muted"}`}>{st.label}</span>
-                    <span className="mono text-[0.6rem] text-faint">{done ? "✓ passed" : "pending"}</span>
-                  </li>
+                    <span aria-hidden className={`mono text-[0.72rem] mt-3 ${i === active ? "text-green" : "text-muted"}`}>{st.label}</span>
+                    <span aria-hidden className="mono text-[0.6rem] text-faint">{done ? "✓ passed" : "pending"}</span>
+                  </div>
                 );
               })}
-            </ol>
+            </div>
           </div>
 
           <motion.div
@@ -92,6 +95,8 @@ export const Pipeline = () => {
             transition={{ duration: 0.35 }}
             className="mt-8 grid md:grid-cols-[1fr_auto] gap-6 items-start border-t border-[var(--line)] pt-6"
             role="tabpanel"
+            id="stage-panel"
+            aria-labelledby={`stage-tab-${s.key}`}
           >
             <div>
               <p className="mono text-sm">

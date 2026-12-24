@@ -1,4 +1,4 @@
-import { Mail, Linkedin, Github, GraduationCap } from "lucide-react";
+import { Mail, Linkedin, Github, GraduationCap, FileText } from "lucide-react";
 import { profile, skillGroups, education, openTo } from "@/data/content";
 import { SectionHead, Reveal } from "./SectionHead";
 
@@ -61,8 +61,10 @@ export const Contact = () => (
             { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
             { icon: Linkedin, label: "LinkedIn", value: "in/saksham-paliwal", href: profile.linkedin },
             { icon: Github, label: "GitHub", value: "sakshampaliwal", href: profile.github },
+            { icon: FileText, label: "Resume", value: "Download PDF", href: profile.resume },
           ].map(({ icon: Icon, label, value, href }) => (
-            <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="me noopener noreferrer"
+            <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined}
+              rel={href.startsWith("http") ? "me noopener noreferrer" : undefined} download={label === "Resume" || undefined}
               className="panel panel-glow flex items-center gap-4 p-4 group">
               <span className="hex-clip w-11 h-11 bg-[rgba(0,255,156,0.1)] flex items-center justify-center shrink-0">
                 <Icon size={18} className="text-green" />

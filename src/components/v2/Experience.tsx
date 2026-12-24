@@ -72,7 +72,7 @@ export const Experience = () => {
                           ))}
                         </ul>
                         <div>
-                          {(exp as { clients?: string }).clients && <p className="font-mono text-xs text-white/60 mb-3">Client: {(exp as { clients?: string }).clients}</p>}
+                          {(exp as { clients?: string[] }).clients?.join(" · ") && <p className="font-mono text-xs text-white/60 mb-3">Clients: {(exp as { clients?: string[] }).clients?.join(" · ")}</p>}
                           <div className="flex flex-wrap gap-2">
                             {exp.technologies.map((t) => (
                               <span key={t} className="px-3 py-1.5 rounded-full glass-pill text-xs">

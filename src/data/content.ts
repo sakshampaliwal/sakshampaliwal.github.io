@@ -6,6 +6,7 @@ export const profile = {
   email: "sakshampaliwal11@gmail.com",
   github: "https://github.com/sakshampaliwal",
   linkedin: "https://www.linkedin.com/in/saksham-paliwal",
+  resume: "/resume-saksham-paliwal.pdf",
 };
 
 export const navLinks = [
@@ -28,6 +29,7 @@ export const experiences = [
     company: "Devkraft Technologies",
     location: "Gurugram, India · Hybrid",
     period: "Jul 2024 — Present",
+    clients: ["GoodMeetings.ai", "Whiteswan Identity Security"],
     highlights: [
       "Deployed & managed Kubernetes clusters across AWS, Azure, and GCP, serving enterprise security clients",
       "Architected Helm chart templates enabling consistent, environment-specific deployments across environments",
@@ -79,7 +81,6 @@ export const projects = [
       "Metrics Server and HPA for auto-scaling workloads",
     ],
     technologies: ["Kubernetes", "kubeadm", "CRI-O", "Calico", "AWS EC2", "Helm"],
-    link: "https://github.com/sakshampaliwal",
     hue: 22,
   },
   {

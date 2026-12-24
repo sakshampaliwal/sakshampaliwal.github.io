@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Download, ShieldCheck } from "lucide-react";
 import { MeshCanvas } from "./MeshCanvas";
 import { profile } from "@/data/content";
 
@@ -25,16 +25,17 @@ export const Hero = () => (
           <span className="dot-live" /> zero trust // verified
         </motion.p>
 
-        <motion.h1 {...up(0.15)} className="text-[clamp(2.9rem,7vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
-          {profile.firstName}
-          <br />
-          <span className="text-green">{profile.lastName}</span>
-        </motion.h1>
-
-        <motion.p {...up(0.3)} className="mono mt-6 text-[0.95rem] md:text-base text-[#c9d1d9]">
-          DevOps <span className="text-faint">·</span> DevSecOps <span className="text-faint">·</span> MLOps{" "}
-          <span className="text-faint">·</span> Cloud Security
-        </motion.p>
+        <h1>
+          <motion.span {...up(0.15)} className="block text-[clamp(2.9rem,7vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+            {profile.firstName}
+            <br />
+            <span className="text-green">{profile.lastName}</span>
+          </motion.span>
+          <motion.span {...up(0.3)} className="block mono font-normal mt-6 text-[0.95rem] md:text-base text-[#c9d1d9]">
+            DevOps <span className="text-faint">·</span> DevSecOps <span className="text-faint">·</span> MLOps{" "}
+            <span className="text-faint">·</span> Cloud Security <span className="sr-only">Engineer</span>
+          </motion.span>
+        </h1>
 
         <motion.p {...up(0.42)} className="mt-5 max-w-xl text-muted leading-relaxed text-[1.02rem]">
           I build platforms where security is part of the delivery path, not a review at the end. Hardened Kubernetes
@@ -48,6 +49,9 @@ export const Hero = () => (
           </a>
           <a href="#contact" className="btn btn-ghost">
             Get in touch
+          </a>
+          <a href={profile.resume} download className="btn btn-ghost">
+            <Download size={16} /> Resume
           </a>
         </motion.div>
 

@@ -29,6 +29,11 @@ export const Experience = () => (
                   <h3 className="mt-3 text-xl md:text-2xl font-semibold tracking-tight">
                     {e.title} <span className="text-muted font-normal">@ {e.company}</span>
                   </h3>
+                  {"clients" in e && e.clients && (
+                    <p className="mt-2 mono text-[0.78rem] text-muted">
+                      <span className="text-faint">clients:</span> {e.clients.join(" · ")}
+                    </p>
+                  )}
                   <ul className="mt-5 grid md:grid-cols-2 gap-x-8 gap-y-2.5">
                     {e.highlights.map((h) => (
                       <li key={h} className="text-[0.95rem] text-[#c9d1d9] leading-relaxed flex gap-3">
