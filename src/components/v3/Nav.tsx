@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ShieldCheck } from "lucide-react";
+import { Menu, X, ShieldCheck, Download } from "lucide-react";
+import { profile } from "@/data/content";
 
 const links = [
   { id: "pipeline", label: "Pipeline" },
@@ -32,7 +33,7 @@ export const Nav = () => {
           <span className="hex-clip w-8 h-8 bg-[rgba(0,255,156,0.12)] flex items-center justify-center">
             <ShieldCheck size={16} className="text-green" strokeWidth={2} />
           </span>
-          <span className="font-semibold tracking-tight">Saksham Paliwal</span>
+          <span className="font-semibold tracking-tight whitespace-nowrap">Saksham Paliwal</span>
         </a>
 
         <ul className="hidden md:flex items-center gap-7">
@@ -45,13 +46,23 @@ export const Nav = () => {
           ))}
         </ul>
 
-        <div className="hidden md:flex items-center gap-2 chip chip-green">
-          <span className="dot-live" /> open to work
-        </div>
-
-        <button className="md:hidden p-2" onClick={() => setOpen((o) => !o)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+        <div className="flex items-center gap-2">
+          <div className="hidden md:block">
+            <span className="flex items-center gap-2 chip chip-green">
+              <span className="dot-live" /> open to work
+            </span>
+          </div>
+          <a
+            href={profile.resume}
+            download
+            className="flex items-center gap-1.5 mono text-[0.78rem] font-medium px-3 py-1.5 rounded-full bg-[var(--green)] text-[#00140b] hover:shadow-[0_0_18px_rgba(0,255,156,0.45)] transition-shadow"
+          >
+            <Download size={14} strokeWidth={2.2} /> Resume
+          </a>
+          <button className="md:hidden p-2" onClick={() => setOpen((o) => !o)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
           {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+          </button>
+        </div>
       </nav>
 
       {open && (

@@ -25,7 +25,7 @@ export const stats = [
 
 export const experiences = [
   {
-    title: "DevOps Engineer",
+    title: "Senior DevOps Engineer",
     company: "Devkraft Technologies",
     location: "Gurugram, India · Hybrid",
     period: "Jul 2024 — Present",
